@@ -141,7 +141,7 @@ async function startBg(g) {
   if (!reg || !reg.backgroundFetch) { setStatus("Needs Chrome on Android", false); return; }
   const n = Math.ceil(g * GB / CHUNK_BG);
   target = n * CHUNK_BG; total = 0; startTime = Date.now();
-  try { localStorage.setItem("de-start", startTime); } catch (e) {}
+  try { localStorage.setItem("data_eater:start", startTime); } catch (e) {}
   const urls = [];
   for (let i = 0; i < n; i++) urls.push("https://speed.cloudflare.com/__down?bytes=" + CHUNK_BG + "&r=" + Math.random() + "-" + i);
   try {
@@ -171,7 +171,7 @@ async function resume() {
     if (!reg.backgroundFetch) return;
     const r = await reg.backgroundFetch.get(BG_ID);
     if (r && !r.result) {
-      startTime = parseInt(localStorage.getItem("de-start")) || Date.now();
+      startTime = parseInt(localStorage.getItem("data_eater:start")) || Date.now();
       total = r.downloaded; attachBg(r);
     }
   } catch (e) {}

@@ -1,8 +1,13 @@
 // Caches the app shell and handles the background download + notifications.
 // Downloaded data is NOT kept: the browser drops it when these handlers finish.
-const CACHE = "data-eater-v6";
-const FILES = ["./", "index.html", "style.css", "script.js", "manifest.json", "icon-192.png", "icon-512.png"];
-self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))));
+const PREFIX = "data_eater-";
+const CACHE = PREFIX + "v7";
+const FILES = ["./", "index.html", "style.css", "script.js", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
+self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
+self.addEventListener("activate", e => e.waitUntil(
+  caches.keys().then(keys => Promise.all(keys.filter(k => (k.startsWith(PREFIX) || k === "data-eater-v6") && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim())
+));
 self.addEventListener("fetch", e => {
   if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));

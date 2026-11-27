@@ -1,5 +1,7 @@
 # Data Eater
 
+App ID: /data_eater
+
 Downloads random data to use up mobile data on purpose. Free, no account, no API key.
 
 ## Publish
